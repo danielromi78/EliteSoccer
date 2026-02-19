@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE SOCCER — Personal Training Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --pitch: #0d1f12;
+  --grass: #1a6b2a;
+  --lime: #b8f542;
+  --white: #f5f5f2;
+  --muted: #7a7a72;
+  --gold: #e8c84a;
+  --red: #e84a4a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--pitch);
+}
+
+.field-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  pointer-events: none;
+}
+.field-lines svg { width: 100%; height: 100%; }
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  pointer-events: none;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 48px;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--lime);
+  color: var(--black) !important;
+  padding: 10px 22px;
+  border-radius: 2px;
+  font-weight: 500 !important;
+  letter-spacing: 1px !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: #d4f53a !important; }
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 48px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 28px;
+  animation: fade-up 0.8s ease both;
+}
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--lime);
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(5rem, 14vw, 11rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  animation: fade-up 0.8s 0.1s ease both;
+}
+
+.hero-title .outline {
+  -webkit-text-stroke: 2px var(--white);
+  color: transparent;
+}
+
+.hero-title .accent { color: var(--lime); }
+
+.hero-sub {
+  margin-top: 32px;
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  animation: fade-up 0.8s 0.2s ease both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 52px;
+  animation: fade-up 0.8s 0.3s ease both;
+}
+.stat-block { }
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.8rem;
+  color: var(--lime);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.hero-bottom {
+  padding: 32px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+  z-index: 10;
+}
+
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 48px;
+  height: 1px;
+  background: var(--muted);
+  animation: scroll-pulse 2s ease infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { width: 48px; opacity: 1; }
+  50% { width: 80px; opacity: 0.5; }
+}
+
+.start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--lime);
+  color: var(--black);
+  padding: 16px 32px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.start-btn:hover { background: #d4f53a; gap: 20px; }
+.start-btn svg { transition: transform 0.2s; }
+.start-btn:hover svg { transform: translateX(4px); }
+
+/* PHASES NAV */
+.phases-nav {
+  background: #111;
+  border-bottom: 1px solid #1e1e1e;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.phases-nav::-webkit-scrollbar { display: none; }
+
+.phase-tab {
+  flex: 1;
+  min-width: 160px;
+  padding: 20px 24px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.phase-tab:hover { color: var(--white); }
+.phase-tab.active { color: var(--lime); border-bottom-color: var(--lime); }
+
+/* SECTION WRAPPER */
+.section {
+  padding: 80px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 56px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #1e1e1e;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.phase-label {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -1px;
+}
+
+.section-desc {
+  max-width: 380px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* PHASE PANEL */
+.phase-panel { display: none; }
+.phase-panel.active { display: block; }
+
+/* WEEK SCHEDULE */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.day-card {
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.day-card:hover { border-color: rgba(184,245,66,0.3); }
+
+.day-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #1e1e1e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.day-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+  line-height: 1;
+  color: #1e1e1e;
+}
+
+.day-focus {
+  text-align: right;
+}
+.day-focus-label {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.day-focus-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.focus-strength { color: var(--gold); }
+.focus-speed { color: #60a5fa; }
+.focus-endurance { color: #34d399; }
+.focus-metabolic { color: var(--red); }
+.focus-power { color: var(--lime); }
+
+.exercise-list {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exercise-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #161616;
+}
+.exercise-item:last-child { border-bottom: none; }
+
+.ex-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.ex-name {
+  flex: 1;
+  font-size: 0.88rem;
+  color: var(--white);
+  line-height: 1.4;
+}
+.ex-name a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+.ex-name a:hover { color: var(--lime); border-bottom-color: var(--lime); }
+
+.ex-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.ex-sets {
+  background: rgba(184,245,66,0.08);
+  border: 1px solid rgba(184,245,66,0.15);
+  border-radius: 2px;
+  padding: 3px 8px;
+  font-size: 0.68rem;
+  color: var(--lime);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* EXERCISE DONE BUTTON & STATES */
+.exercise-item {
+  position: relative;
+  transition: background 0.3s;
+}
+.exercise-item.done {
+  background: rgba(184,245,66,0.05);
+  border-bottom-color: rgba(184,245,66,0.1) !important;
+}
+.exercise-item.done .ex-name,
+.exercise-item.done .ex-name a { color: var(--muted); text-decoration: line-through; }
+.exercise-item.done .ex-bullet { background: #2a2a2a; }
+
+.done-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #333;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: all 0.2s;
+  margin-top: 2px;
+}
+.done-btn:hover { border-color: var(--lime); color: var(--lime); transform: scale(1.1); }
+.done-btn.checked { background: var(--lime); border-color: var(--lime); color: var(--black); }
+.done-btn svg { width: 13px; height: 13px; }
+
+/* DAY COMPLETION BAR */
+.day-progress-bar {
+  height: 5px;
+  background: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+.day-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, var(--lime));
+  border-radius: 0 99px 99px 0;
+  transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  width: 0%;
+  position: relative;
+}
+.day-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 20px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+  border-radius: 99px;
+  animation: shimmer 1.5s ease infinite;
+}
+@keyframes shimmer {
+  0%,100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.day-progress-count {
+  position: absolute;
+  right: 8px;
+  top: -18px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  color: var(--lime);
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.day-progress-bar:hover .day-progress-count { opacity: 1; }
+
+.day-complete-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, rgba(184,245,66,0.12), rgba(74,222,128,0.08));
+  border-top: 1px solid rgba(184,245,66,0.25);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--lime);
+  text-transform: uppercase;
+  animation: badge-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.day-complete-badge .badge-icon {
+  width: 24px; height: 24px;
+  background: var(--lime);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--black);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+.day-complete-badge.visible { display: flex; }
+@keyframes badge-pop {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.95); }
+  60%  { transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes confetti-fly {
+  0%   { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3) rotate(360deg); }
+}
+
+/* REST TIMER OVERLAY */
+.rest-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.rest-overlay.active { opacity: 1; pointer-events: all; }
+
+.rest-modal {
+  text-align: center;
+  padding: 48px 56px;
+  max-width: 400px;
+  width: 90%;
+}
+
+.rest-modal-tag {
+  font-size: 0.68rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 20px;
+}
+
+.rest-timer-ring {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 28px;
+}
+.rest-timer-ring svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+.ring-bg { fill: none; stroke: #1e1e1e; stroke-width: 6; }
+.ring-fill {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 502;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.5s;
+}
+.ring-fill.urgent { stroke: var(--red); }
+
+.rest-time-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.rest-seconds {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--white);
+}
+.rest-unit {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.rest-exercise-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.rest-next-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+}
+
+.rest-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.rest-skip-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: var(--muted);
+  padding: 12px 24px;
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.rest-skip-btn:hover { border-color: var(--white); color: var(--white); }
+
+.rest-confirm-btn {
+  background: var(--lime);
+  border: none;
+  color: var(--black);
+  padding: 12px 28px;
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.rest-confirm-btn:hover { background: #d4f53a; }
+
+/* SPRINT LADDER */
+.sprint-ladder {
+  margin: 16px 24px;
+  padding: 16px;
+  background: rgba(184,245,66,0.04);
+  border: 1px solid rgba(184,245,66,0.12);
+  border-radius: 4px;
+}
+.sprint-title {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+.sprint-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.82rem;
+}
+.sprint-row:last-child { border-bottom: none; }
+.sprint-dist { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1rem; }
+.sprint-rest { color: var(--muted); font-size: 0.75rem; }
+.sprint-bar {
+  flex: 1;
+  margin: 0 12px;
+  height: 3px;
+  background: #1e1e1e;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.sprint-fill { height: 100%; background: var(--lime); border-radius: 99px; }
+
+/* REST DAY */
+.rest-card {
+  background: #0d0d0d;
+  border: 1px dashed #1e1e1e;
+  border-radius: 4px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+.rest-icon { font-size: 2rem; margin-bottom: 8px; }
+.rest-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rest-note { font-size: 0.8rem; color: #333; }
+
+/* OVERVIEW / INTRO */
+.overview-strip {
+  background: var(--grass);
+  padding: 56px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.overview-strip::before {
+  content: '⚽';
+  position: absolute;
+  font-size: 20rem;
+  right: -4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.overview-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.overview-text h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+  text-transform: uppercase;
+  line-height: 0.9;
+  margin-bottom: 20px;
+}
+.overview-text p {
+  color: rgba(245,245,242,0.7);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.overview-phases {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.phase-card-mini {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.phase-num-big {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.5rem;
+  color: var(--lime);
+  line-height: 1;
+  min-width: 48px;
+}
+.phase-info-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.phase-info-sub { font-size: 0.78rem; color: rgba(245,245,242,0.5); margin-top: 3px; }
+
+/* TRAINER BIO */
+.trainer-section {
+  background: #0d0d0d;
+  padding: 80px 48px;
+  border-top: 1px solid #1e1e1e;
+}
+.trainer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.trainer-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--grass), #0a3d15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  border: 3px solid rgba(184,245,66,0.3);
+  flex-shrink: 0;
+}
+
+.trainer-tag {
+  font-size: 0.68rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+.trainer-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+.trainer-bio {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+/* CTA BANNER */
+.cta-banner {
+  padding: 80px 48px;
+  text-align: center;
+  background: var(--black);
+  border-top: 1px solid #1e1e1e;
+}
+.cta-banner h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 6rem);
+  text-transform: uppercase;
+  line-height: 0.9;
+  margin-bottom: 24px;
+}
+.cta-banner h2 span { color: var(--lime); }
+.cta-banner p { color: var(--muted); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+.btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--lime);
+  color: var(--black);
+  padding: 16px 36px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: #d4f53a; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--white);
+  padding: 16px 36px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid #333;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--white); }
+
+/* FOOTER */
+footer {
+  background: #050505;
+  border-top: 1px solid #111;
+  padding: 32px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  color: var(--lime);
+}
+.footer-note { color: #333; font-size: 0.75rem; }
+
+/* ANIMATIONS */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fade-up 0.6s ease both; }
+
+/* Progress tracker */
+.progress-tracker {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 8px;
+  padding: 16px 20px;
+  z-index: 200;
+  min-width: 180px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.pt-label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.pt-phase { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.1rem; color: var(--lime); }
+.pt-bar { height: 3px; background: #1e1e1e; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+.pt-fill { height: 100%; background: var(--lime); border-radius: 99px; transition: width 0.5s ease; }
+
+/* RESPONSIVE — MOBILE FIRST */
+@media (max-width: 768px) {
+
+  /* NAV */
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .nav-logo { font-size: 1.1rem; }
+
+  /* HERO */
+  .hero { min-height: 100svh; }
+  .hero-content { padding: 0 20px; }
+  .hero-title { font-size: clamp(3.8rem, 18vw, 6rem); letter-spacing: -1px; }
+  .hero-sub { font-size: 0.9rem; margin-top: 20px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; margin-top: 32px; }
+  .stat-num { font-size: 2.2rem; }
+  .stat-label { font-size: 0.65rem; }
+  .hero-bottom { padding: 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .start-btn { width: 100%; justify-content: center; padding: 16px 24px; }
+
+  /* PHASES NAV */
+  .phases-nav { gap: 0; }
+  .phase-tab { min-width: 120px; padding: 16px 14px; font-size: 0.85rem; letter-spacing: 1px; }
+
+  /* SECTION */
+  .section { padding: 40px 16px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 32px; }
+  .section-title { font-size: clamp(2rem, 10vw, 3rem); }
+  .section-desc { max-width: 100%; font-size: 0.85rem; }
+
+  /* WORKOUT GRID — single column on mobile */
+  .week-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  /* DAY CARDS */
+  .day-header { padding: 16px 18px 14px; }
+  .day-num { font-size: 2.2rem; }
+  .day-focus-name { font-size: 0.95rem; }
+  .exercise-list { padding: 12px 18px; gap: 8px; }
+  .exercise-item { padding: 10px 0; gap: 10px; }
+  .ex-name { font-size: 0.85rem; }
+  .ex-sets { font-size: 0.65rem; padding: 3px 6px; }
+  .done-btn { width: 32px; height: 32px; flex-shrink: 0; }
+
+  /* REST CARD */
+  .rest-card { padding: 28px 16px; }
+
+  /* SPRINT LADDER */
+  .sprint-ladder { margin: 12px 18px; padding: 14px; }
+  .sprint-row { font-size: 0.78rem; }
+  .sprint-dist { font-size: 0.95rem; }
+
+  /* OVERVIEW */
+  .overview-strip { padding: 40px 20px; }
+  .overview-inner { grid-template-columns: 1fr; gap: 32px; }
+  .overview-text h2 { font-size: 2.2rem; }
+  .phase-card-mini { padding: 14px 16px; }
+  .phase-num-big { font-size: 2rem; }
+
+  /* TRAINER */
+  .trainer-section { padding: 48px 20px; }
+  .trainer-inner { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+  .trainer-avatar { width: 90px; height: 90px; font-size: 2.2rem; margin: 0 auto; }
+  .trainer-name { font-size: 2.2rem; }
+
+  /* CTA */
+  .cta-banner { padding: 48px 20px; }
+  .btn-group { flex-direction: column; gap: 12px; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; padding: 16px 24px; font-size: 0.8rem; }
+
+  /* REST OVERLAY */
+  .rest-modal { padding: 36px 28px; }
+  .rest-timer-ring { width: 150px; height: 150px; }
+  .rest-seconds { font-size: 3rem; }
+  .rest-exercise-name { font-size: 1.1rem; }
+  .rest-actions { flex-direction: column; gap: 10px; }
+  .rest-skip-btn, .rest-confirm-btn { width: 100%; padding: 14px; }
+
+  /* FOOTER */
+  footer { padding: 20px; flex-direction: column; text-align: center; gap: 8px; }
+
+  /* PROGRESS TRACKER */
+  .progress-tracker {
+    bottom: 0; right: 0; left: 0;
+    border-radius: 0;
+    border-top: 1px solid #222;
+    border-left: none; border-right: none; border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    min-width: unset;
+  }
+  .pt-bar { display: none; }
+  .pt-label { margin-bottom: 0; margin-right: 10px; }
+  .pt-phase { font-size: 0.95rem; }
+  body { padding-bottom: 56px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="field-lines">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <rect x="60" y="60" width="1080" height="680" fill="none" stroke="white" stroke-width="3"/>
+      <line x1="600" y1="60" x2="600" y2="740" stroke="white" stroke-width="2"/>
+      <circle cx="600" cy="400" r="100" fill="none" stroke="white" stroke-width="2"/>
+      <rect x="60" y="290" width="150" height="220" fill="none" stroke="white" stroke-width="2"/>
+      <rect x="990" y="290" width="150" height="220" fill="none" stroke="white" stroke-width="2"/>
+      <rect x="60" y="340" width="60" height="120" fill="none" stroke="white" stroke-width="2"/>
+      <rect x="1080" y="340" width="60" height="120" fill="none" stroke="white" stroke-width="2"/>
+      <circle cx="600" cy="400" r="4" fill="white"/>
+      <circle cx="250" cy="400" r="4" fill="white"/>
+      <circle cx="950" cy="400" r="4" fill="white"/>
+      <path d="M 60 290 Q 210 290 210 400 Q 210 510 60 510" fill="none" stroke="white" stroke-width="2"/>
+      <path d="M 1140 290 Q 990 290 990 400 Q 990 510 1140 510" fill="none" stroke="white" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="grain"></div>
+
+  <nav>
+    <div class="nav-logo">Elite Soccer</div>
+    <ul class="nav-links">
+      <li><a href="#program">Program</a></li>
+      <li><a href="#trainer">Trainer</a></li>
+      <li><a href="#start" class="nav-cta">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-tag">6-Month Training Program</div>
+    <h1 class="hero-title">
+      TRAIN<br>
+      <span class="outline">LIKE A</span><br>
+      <span class="accent">PRO</span>
+    </h1>
+    <p class="hero-sub">A complete 6-month soccer fitness system built to develop your strength, speed, and endurance — from first session to full-season readiness.</p>
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Months</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Phases</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Days / Week</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-hint">
+      <span class="scroll-line"></span>
+      Scroll to explore
+    </div>
+    <button onclick="viewProgram()" class="start-btn">
+      View Program
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview-strip">
+  <div class="overview-inner">
+    <div class="overview-text">
+      <h2>Built for<br>Real Players</h2>
+      <p>Soccer demands more than just skill on the ball — it requires explosive power, sustained endurance, and the agility to change direction in an instant. This progressive 6-month plan builds all three, phase by phase, from foundational fitness to elite-level conditioning.</p>
+    </div>
+    <div class="overview-phases">
+      <div class="phase-card-mini">
+        <div class="phase-num-big">01</div>
+        <div>
+          <div class="phase-info-title">Foundation</div>
+          <div class="phase-info-sub">Month 1 · 3 days/week · Strength + Speed basics</div>
+        </div>
+      </div>
+      <div class="phase-card-mini">
+        <div class="phase-num-big">02</div>
+        <div>
+          <div class="phase-info-title">Intensify</div>
+          <div class="phase-info-sub">Months 2–3 · 5 days/week · Metabolic conditioning</div>
+        </div>
+      </div>
+      <div class="phase-card-mini">
+        <div class="phase-num-big">03</div>
+        <div>
+          <div class="phase-info-title">Peak</div>
+          <div class="phase-info-sub">Months 4–6 · 5 days/week · Power + Performance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<div id="program">
+
+  <!-- Phase Tabs -->
+  <div class="phases-nav" id="phaseNav">
+    <button class="phase-tab active" onclick="switchPhase('phase1', this)">Phase 1 — Foundation</button>
+    <button class="phase-tab" onclick="switchPhase('phase2', this)">Phase 2 — Intensify</button>
+    <button class="phase-tab" onclick="switchPhase('phase3', this)">Phase 3 — Peak</button>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div id="phase1" class="phase-panel active">
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <div class="phase-label">Phase 01 · Month 1</div>
+          <h2 class="section-title">Foundation</h2>
+        </div>
+        <p class="section-desc">Three days per week with rest days between. Build your base with strength, speed drills, and medicine ball endurance work.</p>
+      </div>
+
+      <div class="week-grid">
+
+        <!-- Day 1 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">01</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-strength">Strength</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=QmZAiBqPvZw" target="_blank">Barbell Back Squat</a></div>
+                <div class="ex-meta">12 reps · 20s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=2SHsk9AzdjA" target="_blank">Romanian Deadlift</a></div>
+                <div class="ex-meta">12 reps · 20s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=VmB1G1K7v94" target="_blank">Barbell Bench Press</a></div>
+                <div class="ex-meta">12 reps · 20s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=brhRXlOhsAM" target="_blank">Pull-Ups</a></div>
+                <div class="ex-meta">Max reps · 60s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=2yjwXTZQDDI" target="_blank">Standing Barbell Press</a></div>
+                <div class="ex-meta">12 reps · 20s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rest -->
+        <div class="rest-card">
+          <div class="rest-icon">💤</div>
+          <div class="rest-label">Rest Day</div>
+          <div class="rest-note">Active recovery or light stretching</div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">02</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-speed">Speed & Agility</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name">Speed & Agility Warmup</div>
+                <div class="ex-meta">10–15 min · Your choice</div>
+              </div>
+              <div class="ex-sets">Warmup</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=Vu-2wL-dt7Q" target="_blank">Lateral Shuffle to Sprint</a></div>
+                <div class="ex-meta">30m total · Switch every 5m</div>
+              </div>
+              <div class="ex-sets">3 reps</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=U4FywrTMVuE" target="_blank">Sprint + Jog Backward</a></div>
+                <div class="ex-meta">30m total</div>
+              </div>
+              <div class="ex-sets">3 reps</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=AO57oC3Cw14" target="_blank">Standing Long Jump</a></div>
+                <div class="ex-meta">Max distance</div>
+              </div>
+              <div class="ex-sets">5 reps</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=1MrrWNWLjUc" target="_blank">Standing Vertical Jump</a></div>
+                <div class="ex-meta">Max height</div>
+              </div>
+              <div class="ex-sets">5 reps</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rest -->
+        <div class="rest-card">
+          <div class="rest-icon">💤</div>
+          <div class="rest-label">Rest Day</div>
+          <div class="rest-note">Active recovery or light stretching</div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">03</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-endurance">Endurance</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=KVGhkHSrDJo" target="_blank">Med Ball — Lift & Press</a></div>
+                <div class="ex-meta">30 sec · Circuit × 3</div>
+              </div>
+              <div class="ex-sets">Med Ball</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=fwZg6lofrA0" target="_blank">Med Ball — Chest Pass</a></div>
+                <div class="ex-meta">30 sec</div>
+              </div>
+              <div class="ex-sets">Med Ball</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=SjWwAEPvJvU" target="_blank">Med Ball — Overhead Throw</a></div>
+                <div class="ex-meta">30 sec</div>
+              </div>
+              <div class="ex-sets">Med Ball</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=kVWtlBl5PvU" target="_blank">Med Ball Squat</a></div>
+                <div class="ex-meta">30 sec · Hold in front</div>
+              </div>
+              <div class="ex-sets">Med Ball</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=aZr3mOFKKEk" target="_blank">Med Ball Lunges</a></div>
+                <div class="ex-meta">30 sec</div>
+              </div>
+              <div class="ex-sets">Med Ball</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=1Hf_5_rmaOc" target="_blank">Med Ball Crunches</a></div>
+                <div class="ex-meta">30 sec</div>
+              </div>
+              <div class="ex-sets">Med Ball</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div id="phase2" class="phase-panel">
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <div class="phase-label">Phase 02 · Months 2–3</div>
+          <h2 class="section-title">Intensify</h2>
+        </div>
+        <p class="section-desc">Five days per week. Three strength + conditioning days, two dedicated speed and agility sessions. Sprints now added to strength days.</p>
+      </div>
+
+      <div class="week-grid">
+
+        <!-- Day 1 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">01</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-strength">Strength + Sprint</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=QmZAiBqPvZw" target="_blank">Barbell Back Squat</a></div>
+                <div class="ex-meta">12 reps · 20s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=2SHsk9AzdjA" target="_blank">Romanian Deadlift</a></div>
+                <div class="ex-meta">12 reps · 20s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=VmB1G1K7v94" target="_blank">Bench Press</a></div>
+                <div class="ex-meta">12 reps · 20s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=brhRXlOhsAM" target="_blank">Pull-Ups</a></div>
+                <div class="ex-meta">Max reps · 60s rest</div>
+              </div>
+              <div class="ex-sets">3 sets</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=2YogM9wXAJg" target="_blank">Sprints</a></div>
+                <div class="ex-meta">30s sprint · 20s walk rest</div>
+              </div>
+              <div class="ex-sets">10 reps</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">02</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-speed">Speed & Agility</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div><div class="ex-name">Agility Warmup</div><div class="ex-meta">10–15 min</div></div>
+              <div class="ex-sets">Warmup</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=Vu-2wL-dt7Q" target="_blank">Lateral Shuffle to Sprint</a></div>
+                <div class="ex-meta">30m · Switch every 5m</div>
+              </div>
+              <div class="ex-sets">3 reps</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=U4FywrTMVuE" target="_blank">Sprint + Jog Backward</a></div>
+                <div class="ex-meta">30m total</div>
+              </div>
+              <div class="ex-sets">3 reps</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=AO57oC3Cw14" target="_blank">Standing Long Jump</a></div>
+                <div class="ex-meta">Max distance</div>
+              </div>
+              <div class="ex-sets">5 reps</div>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-bullet"></div>
+              <div>
+                <div class="ex-name"><a href="https://www.youtube.com/watch?v=1MrrWNWLjUc" target="_blank">Vertical Jump</a></div>
+                <div class="ex-meta">Max height</div>
+              </div>
+              <div class="ex-sets">5 reps</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">03</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-endurance">Med Ball Circuit</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=KVGhkHSrDJo" target="_blank">Lift & Press</a></div><div class="ex-meta">30 sec × 3 circuits</div></div><div class="ex-sets">Med Ball</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=fwZg6lofrA0" target="_blank">Chest Pass</a></div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Med Ball</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=SjWwAEPvJvU" target="_blank">Overhead Throw</a></div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Med Ball</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=vWYAT8eJMDU" target="_blank">Rotational Throw</a></div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Med Ball</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=kVWtlBl5PvU" target="_blank">Med Ball Squat</a></div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Med Ball</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=aZr3mOFKKEk" target="_blank">Med Ball Lunges</a></div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Med Ball</div></div>
+          </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">04</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-speed">Speed & Agility</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Agility Warmup</div><div class="ex-meta">10–15 min</div></div><div class="ex-sets">Warmup</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=Vu-2wL-dt7Q" target="_blank">Lateral Shuffle to Sprint</a></div><div class="ex-meta">30m total</div></div><div class="ex-sets">3 reps</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=U4FywrTMVuE" target="_blank">Sprint + Jog Backward</a></div><div class="ex-meta">30m total</div></div><div class="ex-sets">3 reps</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=AO57oC3Cw14" target="_blank">Standing Long Jump</a></div><div class="ex-meta">Max distance</div></div><div class="ex-sets">5 reps</div></div>
+          </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">05</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-metabolic">Bodyweight Circuit</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Squats</div><div class="ex-meta">30 sec + 30s sprint between</div></div><div class="ex-sets">Circuit × 3</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://1click2buy.co.il/lunges-exercise/" target="_blank">Walking Lunges</a></div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Circuit × 3</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Reverse Lunges</div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Circuit × 3</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Lateral Lunges</div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Circuit × 3</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Inchworms</div><div class="ex-meta">30 sec</div></div><div class="ex-sets">Circuit × 3</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Push-Ups / Pull-Ups / Dips</div><div class="ex-meta">30 sec each</div></div><div class="ex-sets">Circuit × 3</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div id="phase3" class="phase-panel">
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <div class="phase-label">Phase 03 · Months 4–6</div>
+          <h2 class="section-title">Peak Power</h2>
+        </div>
+        <p class="section-desc">Advanced movements, heavier loads, and a pyramid sprint ladder. This phase separates good players from great ones.</p>
+      </div>
+
+      <div class="week-grid">
+
+        <!-- Day 1 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">01</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-power">Olympic Lifts</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=DaKC_BEN5bk" target="_blank">Hang Clean</a></div><div class="ex-meta">6 reps</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=uYumuL_G_V0" target="_blank">Front Squat</a></div><div class="ex-meta">8 reps · 12s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=ph3pddpKzzw" target="_blank">Good Mornings</a></div><div class="ex-meta">15 reps · 20s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=8iPEnn-ltC8" target="_blank">Incline Barbell Press</a></div><div class="ex-meta">8 reps · 12s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank">Single-Arm Row</a></div><div class="ex-meta">8 reps each arm · 12s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=g83mWGS0Zl4" target="_blank">Seated Barbell Shoulder Press</a></div><div class="ex-meta">8 reps · 12s rest</div></div><div class="ex-sets">3 sets</div></div>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">02</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-speed">Speed & Agility</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Agility Warmup</div><div class="ex-meta">10–15 min</div></div><div class="ex-sets">Warmup</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=Vu-2wL-dt7Q" target="_blank">Lateral Shuffle to Sprint</a></div><div class="ex-meta">30m · Switch every 5m</div></div><div class="ex-sets">3 reps</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=U4FywrTMVuE" target="_blank">Sprint + Jog Backward</a></div><div class="ex-meta">30m total</div></div><div class="ex-sets">3 reps</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=AO57oC3Cw14" target="_blank">Standing Long Jump</a></div><div class="ex-meta">Max distance</div></div><div class="ex-sets">5 reps</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=1MrrWNWLjUc" target="_blank">Vertical Jump</a></div><div class="ex-meta">Max height</div></div><div class="ex-sets">5 reps</div></div>
+          </div>
+        </div>
+
+        <!-- Day 3 — Sprint Ladder -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">03</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-metabolic">Sprint Pyramid</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=VmB1G1K7v94" target="_blank">Dumbbell Bench Press</a></div><div class="ex-meta">12 reps · 15s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Dips</div><div class="ex-meta">Max reps · 60s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Pull-Ups</div><div class="ex-meta">Max reps · 60s rest</div></div><div class="ex-sets">3 sets</div></div>
+          </div>
+          <div class="sprint-ladder">
+            <div class="sprint-title">Sprint Pyramid</div>
+            <div class="sprint-row">
+              <span class="sprint-dist">20m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:20%"></div></div>
+              <span class="sprint-rest">10s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">40m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:40%"></div></div>
+              <span class="sprint-rest">20s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">60m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:60%"></div></div>
+              <span class="sprint-rest">40s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">80m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:80%"></div></div>
+              <span class="sprint-rest">60s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">100m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:100%"></div></div>
+              <span class="sprint-rest">60s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">100m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:100%"></div></div>
+              <span class="sprint-rest">60s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">80m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:80%"></div></div>
+              <span class="sprint-rest">60s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">60m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:60%"></div></div>
+              <span class="sprint-rest">40s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">40m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:40%"></div></div>
+              <span class="sprint-rest">20s rest</span>
+            </div>
+            <div class="sprint-row">
+              <span class="sprint-dist">20m</span>
+              <div class="sprint-bar"><div class="sprint-fill" style="width:20%"></div></div>
+              <span class="sprint-rest">10s rest</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">04</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-speed">Speed & Agility</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name">Agility Warmup</div><div class="ex-meta">10–15 min</div></div><div class="ex-sets">Warmup</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=Vu-2wL-dt7Q" target="_blank">Lateral Shuffle to Sprint</a></div><div class="ex-meta">30m total</div></div><div class="ex-sets">3 reps</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=U4FywrTMVuE" target="_blank">Sprint + Jog Backward</a></div><div class="ex-meta">30m total</div></div><div class="ex-sets">3 reps</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=AO57oC3Cw14" target="_blank">Standing Long Jump</a></div><div class="ex-meta">Max distance</div></div><div class="ex-sets">5 reps</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=1MrrWNWLjUc" target="_blank">Vertical Jump</a></div><div class="ex-meta">Max height</div></div><div class="ex-sets">5 reps</div></div>
+          </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="day-card">
+          <div class="day-header">
+            <div class="day-num">05</div>
+            <div class="day-focus">
+              <div class="day-focus-label">Focus</div>
+              <div class="day-focus-name focus-strength">Lower Body Power</div>
+            </div>
+          </div>
+          <div class="exercise-list">
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=QmZAiBqPvZw" target="_blank">Barbell Back Squat</a></div><div class="ex-meta">12 reps · 15s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=7SMzPn4LGjQ" target="_blank">Barbell Lunges</a></div><div class="ex-meta">12 reps · 15s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=vKPGe8zb2S4" target="_blank">Good Mornings</a></div><div class="ex-meta">12 reps · 15s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=ixr4_1POpzg" target="_blank">Back Extension</a></div><div class="ex-meta">12 reps · 15s rest</div></div><div class="ex-sets">3 sets</div></div>
+            <div class="exercise-item"><div class="ex-bullet"></div><div><div class="ex-name"><a href="https://www.youtube.com/watch?v=eMTy3qylqnE" target="_blank">Standing Calf Raises</a></div><div class="ex-meta">12 reps · 15s rest</div></div><div class="ex-sets">3 sets</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TRAINER -->
+<div id="trainer" class="trainer-section">
+  <div class="trainer-inner">
+    <div class="trainer-avatar">👨‍💪</div>
+    <div>
+      <div class="trainer-tag">Your Coach</div>
+      <div class="trainer-name">Elite Soccer</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div id="start" class="cta-banner">
+  <h2>Ready to <span>Level Up</span><br>Your Game?</h2>
+  <p>Start Phase 1 today. No excuses — just results. Three days a week is all it takes to begin your transformation.</p>
+  <div class="btn-group">
+    <button onclick="openLogin()" class="btn-primary" id="startTrainingBtn">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style="flex-shrink:0"><path d="M9 1.5C4.86 1.5 1.5 4.86 1.5 9s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5S13.14 1.5 9 1.5z" fill="white" opacity="0.2"/><path d="M9 5.25a2.25 2.25 0 110 4.5 2.25 2.25 0 010-4.5zM9 10.5c-2.485 0-4.5 1.343-4.5 3v.75h9V13.5c0-1.657-2.015-3-4.5-3z" fill="white"/></svg>
+      Start Training Now
+    </button>
+    <button class="btn-secondary" onclick="window.print()">Print Program</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Elite Soccer Training</div>
+  <div class="footer-note">Program content based on a 6-month soccer fitness plan</div>
+</footer>
+
+<!-- PROGRESS TRACKER -->
+<div class="progress-tracker" id="progressTracker">
+  <div class="pt-label">Current Phase</div>
+  <div class="pt-phase" id="ptPhase">01 — Foundation</div>
+  <div class="pt-bar"><div class="pt-fill" id="ptFill" style="width:33%"></div></div>
+</div>
+
+<!-- REST TIMER OVERLAY -->
+<div class="rest-overlay" id="restOverlay">
+  <div class="rest-modal">
+    <div class="rest-modal-tag">⚡ Exercise Complete</div>
+    <div class="rest-timer-ring">
+      <svg viewBox="0 0 180 180">
+        <circle class="ring-bg" cx="90" cy="90" r="80"/>
+        <circle class="ring-fill" id="ringFill" cx="90" cy="90" r="80"/>
+      </svg>
+      <div class="rest-time-display">
+        <div class="rest-seconds" id="restSeconds">1:30</div>
+        <div class="rest-unit">Rest</div>
+      </div>
+    </div>
+    <div class="rest-next-label">Up Next</div>
+    <div class="rest-exercise-name" id="restNextName">—</div>
+    <div class="rest-actions">
+      <button class="rest-skip-btn" onclick="skipRest()">Skip Rest</button>
+      <button class="rest-confirm-btn" onclick="confirmDone()">✓ Confirm Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── View Program scroll & highlight ─────────────────────────────
+function viewProgram() {
+  const nav = document.getElementById('phaseNav');
+  nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Flash-highlight the phase nav so the user knows where to tap
+  setTimeout(() => {
+    nav.style.transition = 'box-shadow 0.3s';
+    nav.style.boxShadow = '0 0 0 3px rgba(184,245,66,0.5)';
+    setTimeout(() => { nav.style.boxShadow = ''; }, 900);
+  }, 600);
+}
+
+// ─── Phase Switcher ───────────────────────────────────────────────
+function switchPhase(id, btn) {
+  document.querySelectorAll('.phase-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  const phases = { phase1: ['01 — Foundation', '33%'], phase2: ['02 — Intensify', '66%'], phase3: ['03 — Peak Power', '100%'] };
+  document.getElementById('ptPhase').textContent = phases[id][0];
+  document.getElementById('ptFill').style.width = phases[id][1];
+}
+
+// ─── Rest Timer ───────────────────────────────────────────────────
+const REST_DURATION = 90; // 1 min 30 sec
+let restTimer = null;
+let restRemaining = REST_DURATION;
+let pendingItem = null;
+let pendingCallback = null;
+
+const circumference = 2 * Math.PI * 80; // ~502.65
+
+function startRest(exerciseItem, nextName, onComplete) {
+  pendingItem = exerciseItem;
+  pendingCallback = onComplete;
+  restRemaining = REST_DURATION;
+
+  document.getElementById('restNextName').textContent = nextName || '—';
+  updateRestDisplay();
+
+  const overlay = document.getElementById('restOverlay');
+  overlay.classList.add('active');
+
+  clearInterval(restTimer);
+  restTimer = setInterval(() => {
+    restRemaining--;
+    updateRestDisplay();
+    if (restRemaining <= 0) {
+      clearInterval(restTimer);
+      endRest(true);
+    }
+  }, 1000);
+}
+
+function updateRestDisplay() {
+  const mins = Math.floor(restRemaining / 60);
+  const secs = restRemaining % 60;
+  document.getElementById('restSeconds').textContent = `${mins}:${secs.toString().padStart(2,'0')}`;
+
+  const progress = restRemaining / REST_DURATION;
+  const offset = circumference * (1 - progress);
+  const ring = document.getElementById('ringFill');
+  ring.style.strokeDashoffset = offset;
+  ring.classList.toggle('urgent', restRemaining <= 15);
+}
+
+function endRest(autoComplete) {
+  clearInterval(restTimer);
+  document.getElementById('restOverlay').classList.remove('active');
+  if (pendingCallback) pendingCallback();
+  pendingItem = null;
+  pendingCallback = null;
+}
+
+function skipRest() { endRest(false); }
+
+function confirmDone() { endRest(false); }
+
+// ─── Done Button Logic ────────────────────────────────────────────
+function initDoneButtons() {
+  document.querySelectorAll('.day-card').forEach(card => {
+    // Progress bar after header
+    const header = card.querySelector('.day-header');
+    const bar = document.createElement('div');
+    bar.className = 'day-progress-bar';
+    bar.innerHTML = '<div class="day-progress-fill"></div><div class="day-progress-count"></div>';
+    header.after(bar);
+
+    // Completion badge at bottom
+    const badge = document.createElement('div');
+    badge.className = 'day-complete-badge';
+    badge.innerHTML = '<span class="badge-icon">✓</span> Day Complete — Great Work!';
+    card.appendChild(badge);
+
+    // Done buttons on each exercise
+    const items = card.querySelectorAll('.exercise-item');
+    items.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'done-btn';
+      btn.title = 'Mark as done';
+      btn.innerHTML = `<svg viewBox="0 0 16 16" fill="none"><path d="M3 8l4 4 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      item.appendChild(btn);
+
+      btn.addEventListener('click', () => {
+        if (item.classList.contains('done')) {
+          item.classList.remove('done');
+          btn.classList.remove('checked');
+          updateDayProgress(card);
+          saveProgress();
+          return;
+        }
+
+        const nextItem = items[idx + 1];
+        const nextName = nextItem
+          ? (nextItem.querySelector('.ex-name a')?.textContent?.trim() || nextItem.querySelector('.ex-name')?.textContent?.trim() || 'Next Exercise')
+          : 'All Done!';
+
+        item.classList.add('done');
+        btn.classList.add('checked');
+        updateDayProgress(card);
+        saveProgress();
+
+        if (nextItem && !nextItem.classList.contains('done')) {
+          startRest(item, nextName, () => {});
+        }
+      });
+    });
+  });
+}
+
+function updateDayProgress(card) {
+  const items = card.querySelectorAll('.exercise-item');
+  const done = card.querySelectorAll('.exercise-item.done').length;
+  const total = items.length;
+  const pct = total ? (done / total) * 100 : 0;
+
+  const fill = card.querySelector('.day-progress-fill');
+  const count = card.querySelector('.day-progress-count');
+  const badge = card.querySelector('.day-complete-badge');
+
+  if (fill) fill.style.width = pct + '%';
+  if (count) count.textContent = `${done}/${total}`;
+  if (badge) {
+    const wasVisible = badge.classList.contains('visible');
+    const isComplete = done === total && total > 0;
+    badge.classList.toggle('visible', isComplete);
+    // Re-trigger animation on fresh completion
+    if (isComplete && !wasVisible) {
+      badge.style.animation = 'none';
+      requestAnimationFrame(() => { badge.style.animation = ''; });
+      // Confetti burst on day complete
+      burstConfetti(badge);
+    }
+  }
+}
+
+function burstConfetti(anchor) {
+  const rect = anchor.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const colors = ['#b8f542','#4ade80','#facc15','#60a5fa','#f472b6'];
+  for (let i = 0; i < 24; i++) {
+    const dot = document.createElement('div');
+    const size = 5 + Math.random() * 6;
+    const angle = (Math.random() * 360);
+    const dist = 60 + Math.random() * 80;
+    const dx = Math.cos(angle * Math.PI/180) * dist;
+    const dy = Math.sin(angle * Math.PI/180) * dist;
+    dot.style.cssText = `
+      position:fixed;left:${cx}px;top:${cy}px;
+      width:${size}px;height:${size}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      pointer-events:none;z-index:9999;
+      transform:translate(-50%,-50%);
+      animation:confetti-fly 0.8s ease-out forwards;
+      --dx:${dx}px;--dy:${dy}px;
+    `;
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 900);
+  }
+}
+
+// ─── Init ─────────────────────────────────────────────────────────
+initDoneButtons();
+
+// Auto-load progress if user was already signed in
+const _savedUser = localStorage.getItem('elitesoccer_user');
+if (_savedUser) {
+  currentUser = JSON.parse(_savedUser);
+  updateUserPill();
+  loadProgress();
+}
+
+// Scroll tracker
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  lastScroll = window.scrollY;
+});
+</script>
+
+<!-- GOOGLE LOGIN MODAL -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-modal">
+    <button class="login-close" onclick="closeLogin()">✕</button>
+    <div class="login-logo">⚽</div>
+    <h2 class="login-title">Save Your Progress</h2>
+    <p class="login-sub">Sign in with Google to sync your training across sessions and devices.</p>
+
+    <div id="loginContent">
+      <div class="google-btn" onclick="handleGoogleLogin()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.11 2.19 12.65l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.89 14.62 48 24 48z"/></svg>
+        Continue with Google
+      </div>
+
+      <div class="login-divider"><span>or</span></div>
+      <button class="guest-btn" onclick="continueAsGuest()">Browse as Guest (No Save)</button>
+    </div>
+
+    <div id="loginSuccess" style="display:none;padding-top:8px;">
+      <div class="success-avatar" id="successAvatar">🏃</div>
+      <div class="success-name" id="successName">Welcome!</div>
+      <p class="success-msg">Your progress is now saved automatically.</p>
+      <button class="rest-confirm-btn" style="margin-top:24px;width:100%;padding:14px;" onclick="closeLogin();viewProgram();">Let's Train →</button>
+    </div>
+
+    <p class="login-note">🔒 Only your name and email are used to identify your session.</p>
+  </div>
+</div>
+
+<!-- USER PILL -->
+<div class="user-pill" id="userPill" style="display:none">
+  <span class="user-pill-avatar" id="userPillAvatar">👤</span>
+  <span class="user-pill-name" id="userPillName">Player</span>
+  <button class="user-pill-logout" onclick="logout()" title="Sign out">↩</button>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async></script>
+
+<script>
+// ─── Auth ─────────────────────────────────────────────────────────
+let currentUser = null;
+
+function getStorageKey(suffix) {
+  const id = currentUser ? currentUser.email.replace(/[^a-z0-9]/gi,'_') : 'guest';
+  return `elitesoccer_${id}_${suffix}`;
+}
+
+function openLogin() {
+  if (currentUser) { closeLogin(); viewProgram(); return; }
+  document.getElementById('loginContent').style.display = 'block';
+  document.getElementById('loginSuccess').style.display = 'none';
+  document.getElementById('loginOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLogin() {
+  document.getElementById('loginOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('loginOverlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeLogin();
+});
+
+window.addEventListener('load', () => {
+  if (window.google) {
+    google.accounts.id.initialize({
+      // ⚠️ Replace with your Google OAuth Client ID from console.cloud.google.com
+      client_id: 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com',
+      callback: handleCredentialResponse,
+    });
+  }
+});
+
+function handleGoogleLogin() {
+  if (window.google) {
+    google.accounts.id.prompt(n => {
+      if (n.isNotDisplayed() || n.isSkippedMoment()) demoSignIn();
+    });
+  } else {
+    demoSignIn();
+  }
+}
+
+function handleCredentialResponse(response) {
+  const payload = JSON.parse(atob(response.credential.split('.')[1]));
+  signInUser({ name: payload.name, email: payload.email, picture: payload.picture });
+}
+
+function demoSignIn() {
+  signInUser({ name: 'Soccer Player', email: 'player@gmail.com', picture: null });
+}
+
+function signInUser(user) {
+  currentUser = user;
+  localStorage.setItem('elitesoccer_user', JSON.stringify(user));
+  // Show success state
+  document.getElementById('loginContent').style.display = 'none';
+  document.getElementById('loginSuccess').style.display = 'block';
+  const av = document.getElementById('successAvatar');
+  av.innerHTML = user.picture
+    ? `<img src="${user.picture}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid rgba(184,245,66,0.4);">`
+    : '🏃';
+  document.getElementById('successName').textContent = `Hey, ${user.name.split(' ')[0]}!`;
+  updateUserPill();
+  loadProgress();
+}
+
+function continueAsGuest() { closeLogin(); viewProgram(); }
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('elitesoccer_user');
+  document.getElementById('userPill').style.display = 'none';
+  if (window.google) google.accounts.id.disableAutoSelect();
+  document.querySelectorAll('.exercise-item.done').forEach(el => {
+    el.classList.remove('done');
+    el.querySelector('.done-btn')?.classList.remove('checked');
+  });
+  document.querySelectorAll('.day-card').forEach(c => updateDayProgress(c));
+}
+
+function updateUserPill() {
+  if (!currentUser) return;
+  document.getElementById('userPill').style.display = 'flex';
+  document.getElementById('userPillName').textContent = currentUser.name.split(' ')[0];
+  const av = document.getElementById('userPillAvatar');
+  av.innerHTML = currentUser.picture
+    ? `<img src="${currentUser.picture}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">`
+    : '👤';
+}
+
+// ─── Save / Load Progress ─────────────────────────────────────────
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.day-card').forEach((card, i) => {
+    state[i] = [];
+    card.querySelectorAll('.exercise-item').forEach((item, j) => {
+      if (item.classList.contains('done')) state[i].push(j);
+    });
+  });
+  try { localStorage.setItem(getStorageKey('progress'), JSON.stringify(state)); } catch(e) {}
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(getStorageKey('progress'));
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    document.querySelectorAll('.day-card').forEach((card, i) => {
+      (state[i] || []).forEach(j => {
+        const item = card.querySelectorAll('.exercise-item')[j];
+        if (item) { item.classList.add('done'); item.querySelector('.done-btn')?.classList.add('checked'); }
+      });
+      updateDayProgress(card);
+    });
+  } catch(e) {}
+}
+</script>
+
+<style>
+/* ─── LOGIN MODAL ─────────────────────────────────────────────── */
+.login-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(16px);
+  z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.login-overlay.active { opacity: 1; pointer-events: all; }
+
+.login-modal {
+  background: #111; border: 1px solid #1e1e1e; border-radius: 20px;
+  padding: 44px 36px; width: 92%; max-width: 390px;
+  text-align: center; position: relative;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  animation: modal-in 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes modal-in {
+  from { opacity:0; transform: scale(0.92) translateY(20px); }
+  to   { opacity:1; transform: none; }
+}
+
+.login-close {
+  position: absolute; top: 14px; right: 16px;
+  background: none; border: none; color: #444; font-size: 1rem;
+  cursor: pointer; padding: 6px 8px; border-radius: 6px; transition: color 0.2s;
+}
+.login-close:hover { color: var(--white); }
+
+.login-logo { font-size: 3rem; margin-bottom: 16px; }
+.login-title {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: 2rem; text-transform: uppercase; margin-bottom: 10px;
+}
+.login-sub { color: var(--muted); font-size: 0.86rem; line-height: 1.65; margin-bottom: 28px; }
+
+.google-btn {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; padding: 14px 20px; border-radius: 10px;
+  background: white; color: #1f1f1f; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+  cursor: pointer; transition: box-shadow 0.2s, transform 0.15s;
+}
+.google-btn:hover { box-shadow: 0 6px 24px rgba(255,255,255,0.18); transform: translateY(-1px); }
+.google-btn:active { transform: none; }
+
+.login-divider {
+  display: flex; align-items: center; gap: 12px;
+  color: #333; font-size: 0.72rem; margin: 18px 0;
+}
+.login-divider::before, .login-divider::after { content:''; flex:1; height:1px; background:#1e1e1e; }
+
+.guest-btn {
+  width: 100%; padding: 12px; border-radius: 8px;
+  border: 1px solid #1e1e1e; background: transparent;
+  color: var(--muted); font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
+}
+.guest-btn:hover { border-color: #444; color: var(--white); }
+
+.login-note { margin-top: 22px; font-size: 0.68rem; color: #2a2a2a; }
+
+.success-avatar { font-size: 3.5rem; margin-bottom: 14px; display:block; }
+.success-name {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: 2rem; color: var(--lime); text-transform: uppercase; margin-bottom: 8px;
+}
+.success-msg { color: var(--muted); font-size: 0.84rem; }
+
+/* ─── USER PILL ───────────────────────────────────────────────── */
+.user-pill {
+  position: fixed; top: 16px; right: 20px; z-index: 500;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(17,17,17,0.95); border: 1px solid #222;
+  border-radius: 99px; padding: 6px 14px 6px 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  animation: fade-up 0.4s ease both;
+}
+.user-pill-avatar { font-size: 1.1rem; line-height: 1; display:flex; align-items:center; }
+.user-pill-name { font-size: 0.78rem; font-weight: 500; color: var(--white); }
+.user-pill-logout {
+  background: none; border: none; color: #444;
+  font-size: 0.9rem; cursor: pointer; padding: 0 0 0 6px; transition: color 0.2s;
+}
+.user-pill-logout:hover { color: var(--red); }
+
+@media (max-width: 768px) {
+  .login-modal { padding: 36px 22px; border-radius: 16px; }
+  .user-pill { top: 10px; right: 10px; padding: 5px 10px 5px 6px; }
+  .user-pill-name { font-size: 0.72rem; }
+}
+</style>
+</body>
+</html>
